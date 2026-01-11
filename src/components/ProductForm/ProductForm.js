@@ -4,14 +4,14 @@ import PropTypes from "prop-types";
 import OptionColor from "../OptionColor/OptionColor";
 import OptionSize from "../OptionSize/OptionSize";
 
-const ProductForm = ({title, getPrice, currentColor, setCurrentColor, currentSize, setCurrentSize, colors, sizes}) => {
+const ProductForm = ({title, price, currentColor, setCurrentColor, currentSize, setCurrentSize, colors, sizes}) => {
 
   const showSummary = e => {
     e.preventDefault();
     console.log("Summary");
     console.log("===============");
     console.log("Name: " + title);
-    console.log("Price: " + getPrice());
+    console.log("Price: " + price);
     console.log("Size: " + currentSize.name);
     console.log("Color: " + currentColor);
   }
@@ -41,7 +41,7 @@ const ProductForm = ({title, getPrice, currentColor, setCurrentColor, currentSiz
 
 ProductForm.propTypes = {
   title: PropTypes.string.isRequired,
-  getPrice: PropTypes.func.isRequired,
+  price: PropTypes.number.isRequired,
   currentColor: PropTypes.string.isRequired,
   setCurrentColor: PropTypes.func.isRequired,
   currentSize: PropTypes.object.isRequired,
